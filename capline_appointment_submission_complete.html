@@ -1,0 +1,568 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capline | Call & Appointment Tracker Demo</title><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#131d60;background:#e9f1fc}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#fff 0,#e7f0fc 53%,#c3dcf8 100%)}body:before{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(135deg,transparent 30%,#b5d6f244 60%,transparent 80%)}.side{position:fixed;top:0;left:0;bottom:0;width:218px;padding:30px 12px;background:linear-gradient(150deg,#37335b,#1e3051);color:white;z-index:4}.side h2{font-size:14px;letter-spacing:1.5px;padding:8px 14px 24px;margin:0}.nav{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;margin:5px 0;color:#edf0ff;font-size:14px}.nav.active{background:linear-gradient(100deg,#8b42ff,#4d1df0);box-shadow:0 5px 18px #200c5c55}.top{height:77px;display:flex;align-items:center;justify-content:flex-end;gap:18px;padding-right:30px}.profile{background:#fff;border-radius:28px;padding:10px 19px;font-size:13px;box-shadow:0 5px 20px #7186b126}.main{margin-left:218px;padding:0 70px 55px 24px;position:relative;min-width:0}.brand{text-align:center;height:150px;display:flex;align-items:center;justify-content:center}.brand img{width:min(480px,80%);height:130px;object-fit:contain;filter:drop-shadow(0 5px 9px #8ba2b344)}.title{display:flex;align-items:center;justify-content:center;margin:-5px auto 20px;background:#fff;border-radius:16px;width:max-content;max-width:100%;padding:16px 28px;box-shadow:0 8px 22px #7586b02a;font-weight:800;font-size:22px;gap:12px}.title span{color:#6425ef}.card{width:100%;max-width:1200px;margin:auto;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #fff;border-radius:25px;box-shadow:0 16px 42px #7286b032;padding:24px}.stepper{display:flex;gap:7px;margin:0 0 23px}.step{flex:1;text-align:center;min-width:0;font-size:12px;color:#596394}.circle{width:39px;height:39px;margin:0 auto 8px;display:grid;place-items:center;border-radius:50%;background:#e5e8f5;color:#1b1763;font-weight:800;font-size:16px}.step.on .circle,.step.done .circle{background:#6426f5;color:white;box-shadow:0 5px 12px #5c2ef044}.step strong{display:block;color:#16165f}.section{background:#fff;border:1px solid #e4eafb;border-radius:16px;overflow:hidden;min-height:330px}.sectionhead{background:linear-gradient(95deg,#e6fbf7,#eef2ff 65%,#f4eafa);padding:19px 23px;display:flex;gap:15px;align-items:center}.emblem{background:linear-gradient(140deg,#05c7aa,#049879);width:47px;height:47px;border-radius:50%;display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 5px 15px #07a88a55}.sectionhead h2{margin:0 0 4px;font-size:20px}.sectionhead small{color:#52658d}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:22px;align-items:start}.field{min-width:0}.field{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#273676;font-weight:600}.field input,.field select,.field textarea{font:inherit;font-size:14px;color:#152463;border:1px solid #cad5ed;background:#fff;border-radius:10px;padding:13px 12px;width:100%;min-width:0;outline:none}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#5d43ff;box-shadow:0 0 0 3px #6342ff1b}.field input[readonly],.field input:disabled,.field select[disabled]{background:#f3f5fa;color:#68769d}.wide{grid-column:1/-1}.double{grid-column:span 2}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px}.btn{border:1px solid #cfd7f0;background:#fff;border-radius:11px;padding:14px 24px;font-weight:750;color:#201578;cursor:pointer;font-size:14px}.btn.primary{background:linear-gradient(110deg,#7540ff,#4d17e9);border:0;color:white;box-shadow:0 5px 14px #6939e84a}.btn:disabled{opacity:.4;cursor:not-allowed}.toolbar{display:none;position:fixed;right:13px;top:20%;background:#fff;border-radius:18px;padding:9px;display:grid;gap:11px;box-shadow:0 10px 28px #657ca52c;z-index:5}.tool{border:0;border-radius:50%;width:41px;height:41px;background:#e8ddff;color:#6c22eb;font-size:20px;cursor:pointer}.tool:nth-child(2){background:#ffefd4;color:#e58d18}.tool:nth-child(3){background:#d4fbeb;color:#00a86e}.tool:nth-child(4){background:#ffe0e5;color:#e6374e}.tool:nth-child(5){background:#e9edf7;color:#52618b}.tool:nth-child(6){background:#d8e8ff;color:#286be8}.hint{padding:12px 17px;background:#fff8dc;border:1px solid #f2e1a1;border-radius:10px;color:#795c16;font-size:12px;max-width:1200px;margin:0 auto 14px}.choice{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:8px 0;font-size:14px}.choice label{font-weight:400;display:flex;align-items:center;gap:5px}.review{padding:20px 24px}.review h3{font-size:15px;margin:18px 0 10px}.review dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.review dl div{padding:10px;background:#f5f8ff;border-radius:9px;overflow-wrap:anywhere}.review dt{font-size:11px;color:#6a7797}.review dd{font-size:13px;margin:4px 0 0}.success{padding:28px;color:#08694f;text-align:center;font-weight:700}.hidden{display:none!important}@media(max-width:900px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding-right:72px}.side{width:175px}.main{margin-left:175px}}@media(max-width:750px){.side{position:static;width:auto;padding:9px;display:flex;overflow:auto}.side h2{display:none}.nav{white-space:nowrap;padding:10px}.top{height:55px}.main{margin:0;padding:0 12px 30px}.brand{height:105px}.brand img{height:90px}.title{font-size:17px}.card{padding:12px}.fields{grid-template-columns:1fr;padding:15px}.double,.wide{grid-column:1}.step strong{font-size:10px}.circle{width:31px;height:31px}.toolbar{right:4px;top:auto;bottom:6px;gap:3px;padding:5px}.tool{width:32px;height:32px;font-size:15px}.actions{padding-bottom:40px}.btn{padding:12px}.review dl{grid-template-columns:1fr}}.csat-panel{margin-top:20px;border:1px solid #d7ddf5;border-radius:14px;padding:18px;background:#f7f9ff}.csat-panel h3{margin:0 0 7px}.csat-help{font-size:13px;color:#53658e;margin:0 0 14px}.csat-check{display:flex;align-items:center;gap:11px;padding:12px;margin:8px 0;background:white;border:1px solid #dce4f5;border-radius:10px;font-size:14px;cursor:pointer}.csat-check input{width:19px;height:19px;accent-color:#6731eb}.csat-locked{opacity:.48;cursor:not-allowed;background:#edf0f6}.csat-panel small{display:block;color:#68779c;margin-top:10px} .review-topline{display:grid;grid-template-columns:minmax(170px,250px) minmax(280px,1fr);gap:12px;align-items:stretch;margin-bottom:12px}.review-topline .csat-panel{margin:0}.review-id{width:fit-content;min-width:170px;max-width:250px;align-self:start;justify-self:start;box-sizing:border-box;border:1px solid #d7ddf5;background:#f7f9ff;border-radius:12px;padding:12px}.review-id h3{margin:0 0 8px!important;font-size:13px}.review-id strong{font-size:14px;overflow-wrap:anywhere}.review-id p{margin:4px 0 0}.csat-panel{padding:10px!important;border-radius:12px!important}.csat-panel h3{font-size:12px!important;margin:0 0 4px!important}.csat-help{font-size:10px!important;margin:0 0 6px!important}.csat-check{font-size:11px!important;padding:6px 8px!important;gap:7px!important;margin:4px 0!important;border-radius:7px!important}.csat-check input{width:14px!important;height:14px!important}.csat-panel small{font-size:10px;margin-top:5px!important}@media(max-width:850px){.review-topline{grid-template-columns:1fr}}.review-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);gap:20px;align-items:start;margin-top:8px}.review-detail-left h3:first-child,.review-detail-right h3{margin-top:0}.review-detail-right{border:1px solid #dce4f5;border-radius:12px;padding:15px;background:#f9fbff}.review-detail-right h3{font-size:14px;color:#19154f;margin-bottom:14px}.review-edit-label{display:block;font-size:12px;color:#56678c;margin:10px 0}.review-edit-label input,.review-edit-label textarea{display:block;box-sizing:border-box;width:100%;border:1px solid #d8e0f1;border-radius:9px;padding:10px;margin-top:6px;background:white;color:#171b43;font:inherit;font-size:13px;outline:none}.review-edit-label input:focus,.review-edit-label textarea:focus{border-color:#7055d7;box-shadow:0 0 0 2px #7055d71c}@media(max-width:850px){.review-detail-layout{grid-template-columns:1fr}} .scheduling-panel{padding:24px}.scheduling-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.scheduling-panel .field textarea{min-height:100px}.scheduling-meta{margin-top:18px;font-size:12px;color:#617192}.scheduling-banner{background:#f3f7ff;border:1px solid #dbe4f8;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px}.scheduling-banner strong{color:#29206e}.scheduling-help{font-size:12px;color:#68799a;margin-top:12px}@media(max-width:750px){.scheduling-grid{grid-template-columns:1fr}} .fields.call-first-row{grid-template-columns:repeat(12,minmax(0,1fr))}.fields.call-first-row>.field{grid-column:span 4}.fields.call-first-row>.field:nth-child(-n+3){grid-column:span 4}.fields.call-first-row>.field:nth-child(n+4):nth-child(-n+9){grid-column:span 4}.fields.call-first-row>.field.wide{grid-column:1/-1}.fields.call-first-row>.field.double{grid-column:span 8}@media(max-width:1100px){.fields.call-first-row>.field,.fields.call-first-row>.field:nth-child(-n+9){grid-column:span 6}}@media(max-width:750px){.fields.call-first-row>.field,.fields.call-first-row>.field:nth-child(-n+9),.fields.call-first-row>.field.double{grid-column:1/-1}} .field-team input{cursor:not-allowed}.review>h3{width:100%;text-align:center;margin:22px 0 14px;font-size:17px;font-weight:800}.review .review-id h3{text-align:center}.review .csat-panel h3{text-align:center}.review-unified-heading{text-align:center!important;width:100%;margin:20px 0 16px;font-size:20px;font-weight:700}.review dl{margin-top:10px}.patient-text-confirm{margin:12px 0 18px;padding:13px 16px;border:1px solid #dce4f5;background:#f9fbff;border-radius:10px;color:#273676}.patient-text-label{font-size:13px;margin-bottom:10px}.patient-text-options{display:flex;align-items:center;gap:20px}.patient-text-options label{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}.patient-text-options input{accent-color:#2796ef;width:17px;height:17px}
+input[type="date"]{color-scheme:light;cursor:pointer}input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}.dob-error{display:block;color:#ff5151;font-size:11px;margin-top:5px}.field:has(.dob-error:not([style*="display:none"])) input{border-color:#ff5151}
+
+/* Dashboard layouts aligned with the supplied reference screens */
+.dash-wrap{max-width:1280px;margin:0 auto}.dash-hero,.dash-filter-panel,.dash-table-wrap{background:#fff;border-radius:20px;box-shadow:0 8px 25px #60759818;border:1px solid #eaf0f8}.dash-hero{padding:26px;margin:18px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.dash-hero h2{font-size:20px;color:#102347;margin:0 0 8px}.dash-hero p{margin:0;color:#667b9b;font-size:13px}.dash-hero-actions{display:flex;gap:9px}.dash-round{width:36px;height:36px;border-radius:50%;border:0;background:#eef3fa;color:#536c92;cursor:pointer;font-size:18px}.dash-round.export{background:#00a978;color:white}.dash-round.form{background:#2698db;color:white}.dash-filter-panel{padding:22px;margin-bottom:24px}.dash-filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto auto;gap:12px;align-items:end}.dash-filter-grid.other-grid{grid-template-columns:repeat(6,minmax(0,1fr)) auto}.dash-filter-grid label,.dash-more-grid label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#4e6386;font-weight:600;min-width:0}.dash-filter-grid input,.dash-filter-grid select,.dash-more-grid input,.dash-more-grid select{height:35px;border:1px solid #cbd7e9;border-radius:7px;background:#fff;color:#1b2d55;padding:6px 10px;width:100%;min-width:0}.dash-filter-grid button{height:35px;white-space:nowrap;padding:0 13px;border:1px solid #dce4f0;background:#fff;color:#344e78;border-radius:7px;cursor:pointer}.dash-filter-grid button.dash-reset{background:#7654C8;color:white;border:0}.dash-filter-grid button.dash-reset:hover{background:#6342B5}.dash-more-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:10px;background:#f5f7fa;color:#233d69;font-weight:700;font-size:12px;padding:10px 12px;margin-top:12px;cursor:pointer}.dash-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px 4px 0}.dash-more-grid[hidden]{display:none}.dash-table-wrap{overflow-x:auto;margin-top:0}.dash-table{width:100%;border-collapse:collapse;min-width:940px;font-size:12px;color:#23365d}.dash-table th{text-align:left;padding:17px 14px;background:#f9fbff;color:#1a2d4c;white-space:nowrap}.dash-table td{padding:14px;border-top:1px solid #e7edf5;white-space:nowrap}.dash-table tbody tr:hover{background:#f8faff}.dash-status{border-radius:15px;padding:4px 8px;background:#e9edf4;color:#344763;font-size:11px}.dash-status.done{background:#05a975;color:white}.dash-empty{padding:35px;text-align:center;color:#6a7797}.dash-hint{font-size:12px;color:#637898;margin:15px 4px}.dash-search-row{margin:0 0 12px}.dash-search-row input{width:100%;border:1px solid #cbd7e9;border-radius:9px;padding:11px 13px}.dash-kpis{margin:12px 0 18px}@media(max-width:1050px){.dash-filter-grid,.dash-filter-grid.other-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.dash-filter-grid,.dash-filter-grid.other-grid,.dash-more-grid{grid-template-columns:1fr 1fr}.dash-hero{padding:17px}.dash-hero h2{font-size:16px}}
+.dashboard-nav{display:flex;flex-wrap:wrap;gap:9px}.dashboard-nav button{white-space:normal;min-height:39px}@media(min-width:901px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}} 
+/* Explicit appointment rows; responsive without altering other forms */
+#form.appointment-row-layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+#form.appointment-row-layout .providers-panel{grid-column:1/-1}
+#form.appointment-row-layout .field{min-width:0;grid-column:span 4}
+#form.appointment-row-layout .field-duration,
+#form.appointment-row-layout .field-chair,
+#form.appointment-row-layout .field-explosion,
+#form.appointment-row-layout .field-sooner{grid-column:span 3}
+#form.appointment-row-layout .field-esNotes{grid-column:1/-1}
+#form.appointment-row-layout .field-source{grid-column:1/-1;max-width:480px}
+@media(max-width:750px){#form.appointment-row-layout .field{grid-column:span 6!important}#form.appointment-row-layout .field-esNotes,#form.appointment-row-layout .field-source{grid-column:1/-1!important}}
+@media(max-width:480px){#form.appointment-row-layout .field{grid-column:1/-1!important}}
+.dash-open-row{cursor:pointer;transition:background .15s ease}.dash-open-row:hover{background:#f1ebff}.dash-open-row td:first-child{color:#7654C8;font-weight:700}.handoff-notice{padding:14px 18px;margin-bottom:16px;border:1px solid #b9e7d6;border-radius:12px;background:#effcf6;color:#087653;font-weight:700}
+.dash-new-form{border:0;border-radius:9px;background:#7654C8;color:#fff;font-weight:700;padding:11px 17px;cursor:pointer;white-space:nowrap}.dash-new-form:hover{background:#6542b5}
+/* Scheduling team's Other Requests panel matches the supplied two-column reference. */
+.schedule-view-grid.request-two-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){.schedule-view-grid.request-two-columns{grid-template-columns:1fr}}
+.dash-search-label{display:block;font-size:13px;font-weight:700;color:#29205c;margin:0 0 7px}.dash-search-row input{background:#fff;color:#29205c;min-height:44px}.dash-search-row input:focus{outline:2px solid #7654C8;outline-offset:1px}
+/* Keep the six-icon quick toolbar anchored to the viewport while scrolling. */
+.toolbar{position:fixed!important;top:50%!important;right:13px!important;bottom:auto!important;left:auto!important;transform:translateY(-50%);z-index:1000!important;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;}
+@media(max-width:750px){.toolbar{top:50%!important;right:5px!important;bottom:auto!important;transform:translateY(-50%);}}
+
+/* Keep the quick toolbar on the right, aligned to the visible form rather than the page header. */
+.toolbar{position:fixed!important;right:12px!important;top:var(--toolbar-top, 140px)!important;bottom:auto!important;z-index:100!important}
+@media(max-width:750px){.toolbar{right:5px!important;top:var(--toolbar-top, 100px)!important;bottom:auto!important}}
+
+/* Stable right-side toolbar: independent of document scrolling */
+.toolbar{position:fixed!important;top:50%!important;right:10px!important;bottom:auto!important;left:auto!important;transform:translateY(-50%)!important;z-index:1000!important;max-height:calc(100dvh - 24px);overflow-y:auto;}
+@media(max-width:750px){.toolbar{right:5px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;}}
+
+/* Toolbar follows the visible form start, then remains viewport-fixed while scrolling. */
+.toolbar{position:fixed!important;right:10px!important;top:var(--toolbar-position,50%)!important;bottom:auto!important;transform:none!important;z-index:1000!important;}
+@media(max-width:750px){.toolbar{right:5px!important;top:var(--toolbar-position,50%)!important;transform:none!important;}}
+</style><style id="submission-confirm-style">
+.confirm-overlay{position:fixed;inset:0;background:rgba(27,30,47,.72);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px}
+.confirm-overlay.open{display:flex}
+.confirm-dialog{background:#f8faff;border-radius:20px;overflow:hidden;width:min(480px,100%);box-shadow:0 22px 60px rgba(0,0,0,.25);text-align:center}
+.confirm-dialog-title{background:#7654C8;color:#fff;padding:16px;font-weight:700}
+.confirm-dialog-message{color:#718099;font-size:14px;line-height:1.7;padding:18px 25px 22px}
+.confirm-dialog-actions{display:flex;justify-content:center;gap:18px;padding:12px 18px 20px}
+.confirm-dialog-actions button{border-radius:12px;min-width:92px;padding:10px 25px;cursor:pointer;border:1px solid #dce4f1;background:#fff;color:#68758d;font-weight:600}
+.confirm-dialog-actions .confirm-yes{background:#7654C8;color:white;border-color:#7654C8}
+</style><style>
+.dashboard-nav{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px}.dashboard-nav button{border:1px solid #d5d9f2;border-radius:10px;background:white;color:#20166d;padding:11px 16px;font-weight:700;cursor:pointer}.dashboard-nav button.active{background:#7654c8;color:white;border-color:#7654c8}.dash-wrap{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 26px #20306b12}.dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0}.dash-kpi{background:#f5f4ff;border:1px solid #e4dff8;border-radius:14px;padding:18px}.dash-kpi strong{display:block;font-size:27px;margin-top:7px;color:#33228b}.dash-controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.dash-controls input,.dash-controls select{border:1px solid #d3d9ee;border-radius:9px;padding:11px;min-width:170px;flex:1}.dash-table-wrap{overflow-x:auto}.dash-table{width:100%;border-collapse:collapse;font-size:13px}.dash-table th,.dash-table td{text-align:left;padding:12px;border-bottom:1px solid #e6e9f3;white-space:nowrap}.dash-table th{background:#f4f5fc;color:#352778}.dash-empty{padding:35px;text-align:center;color:#67728e}.dash-hint{font-size:12px;color:#66718d;margin-top:15px}.dash-title{font-size:24px;color:#20166d;font-weight:800}@media(max-width:700px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-wrap{padding:13px}}
+</style><style>
+.providers-panel{grid-column:1/-1;background:#fff;border:1px solid #e0e7f4;border-radius:18px;padding:22px 20px;margin-top:8px;box-shadow:0 7px 18px rgba(30,47,95,.06)}
+.providers-heading{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid #e2e8f2;margin-bottom:16px;color:#162b51}.providers-heading strong{display:block;font-size:16px}.providers-heading small{display:block;font-size:12px;color:#7785a1;margin-top:4px}.providers-icon{display:grid;place-items:center;background:#873de7;color:#fff;border-radius:50%;width:34px;height:34px;font-size:19px;box-shadow:0 3px 8px #873de733}.providers-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.provider-tile{background:#f8fafd;border:1px solid #dfe6f3;border-radius:12px;padding:15px 13px;min-height:68px}.provider-tile small{display:block;color:#64799b;font-size:10px;margin-bottom:9px}.provider-tile strong{display:block;color:#22345b;font-size:13px}.provider-tile span{display:block;font-size:11px;color:#8b96a9;margin-top:6px}.providers-demo-note{font-size:11px;color:#75839d;margin:12px 0 0}.providers-wait{font-size:13px;color:#75839d}.providers-context{font-size:13px;color:#425474;margin:0 0 14px}.providers-context span{display:block;color:#94743a;font-size:11px;margin-top:5px}@media(max-width:700px){.providers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>#form .providers-panel{grid-column:1/-1;order:-1;margin:0 0 18px;width:100%;box-sizing:border-box}#form .providers-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:850px){#form .providers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style>
+.scheduling-insurance-panel{margin-top:22px;border:1px solid #d6e1f7;border-radius:14px;padding:20px;background:#fff}
+.scheduling-insurance-panel h3{margin:0 0 6px;color:#18175c}
+.scheduling-insurance-note{font-size:13px;color:#65728d;margin:0 0 16px}
+.scheduling-insurance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px}
+.scheduling-insurance-grid .field{min-width:0}
+.scheduling-insurance-grid input[readonly]{width:100%;background:#f2f5fb;color:#303f72;cursor:default}
+@media(max-width:780px){.scheduling-insurance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.scheduling-insurance-grid{grid-template-columns:1fr}}
+</style><style>
+.schedule-view-section{border:1px solid #d9e1f5;border-radius:14px;padding:20px;margin:18px 0;background:#f8faff}
+.schedule-view-section h3{margin:0 0 16px;color:#201852;font-size:17px}
+.schedule-view-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.schedule-view-field{min-width:0;display:block;color:#34436b;font-size:12px;font-weight:600}
+.schedule-view-field span{display:block;margin-bottom:7px}
+.schedule-view-value{background:#fff;border:1px solid #d7dff1;border-radius:9px;padding:12px;min-height:42px;overflow-wrap:anywhere;color:#24204d;font-size:14px;font-weight:400;white-space:pre-wrap}
+.schedule-view-wide .schedule-view-field{grid-column:1/-1}
+.schedule-lock-note{color:#65728d;font-size:13px;margin:6px 0 18px}
+.schedule-edit-section{background:#f5f7ff}
+@media(max-width:800px){.schedule-view-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.schedule-view-grid{grid-template-columns:1fr}}
+</style><style>.incentive-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.inc-stat{border:1px solid #ded9f2;border-radius:14px;background:#f8f6ff;padding:20px}.inc-stat span{display:block;font-size:13px;color:#5c5476}.inc-stat strong{display:block;font-size:28px;color:#7654c8;margin-top:8px}@media(max-width:700px){.incentive-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style>
+/* Align dashboard navigation with the form and dashboard content edges. */
+.main > .dashboard-nav { width:100%; max-width:1200px; margin:12px auto 18px; box-sizing:border-box; }
+.main > #dashboardView.dash-wrap { width:100%; max-width:1200px; box-sizing:border-box; }
+@media(max-width:700px){.main > .dashboard-nav{gap:7px}.main > .dashboard-nav button{flex:1 1 auto}}
+</style></head><body>
+<aside class="side"><h2>CAPLINE SERVICES</h2><div class="nav">⌂ &nbsp; Dashboard</div><div class="nav">♙ &nbsp; Patients</div><div class="nav active">▣ &nbsp; Call & Appointment Tracker</div><div class="nav">▤ &nbsp; Billing</div><div class="nav">▥ &nbsp; Reports</div><div class="nav">⚙ &nbsp; Settings</div></aside><div class="top"><span>🔔</span><span class="profile">DM &nbsp; <b>Demo Agent</b> ▾</span></div><main class="main"><div class="brand"><img alt="Capline Services" src="data:image/png;base64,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"></div><div class="title"><span>▣</span> Call & Appointment Tracker</div><div class="hint">TEST MODE — Role selection is a visual demo, not secure authentication. Use fictional patient information only. This page does not send or save data to a server. Do not enter real patient information, SSNs, or medical details.</div><div id="demoRoleBar" style="max-width:1200px;margin:0 auto 14px;padding:12px 16px;background:#fff;border:1px solid #d9dff3;border-radius:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px"><strong>Demo access:</strong><label for="demoRole">View as</label><select id="demoRole" style="padding:9px 12px;border:1px solid #cbd4ec;border-radius:8px"><option value="admin">Admin — Both Teams</option><option value="calling">Calling Agent</option><option value="scheduling">Scheduling Agent</option></select><span style="color:#65718e">All roles can view dashboards; this selector simulates workflow permissions only.</span></div><div class="dashboard-nav" id="dashboardNav"><button type="button" onclick="showTrackerForm()" class="active" data-view="form">Call & Appointment Form</button><button type="button" onclick="showDashboard('calls')" data-view="calls">Call Tracker Dashboard</button><button type="button" onclick="showDashboard('appointments')" data-view="appointments">Appointment Dashboard</button><button type="button" onclick="showDashboard('others')" data-view="others">All Other Dashboard</button><button type="button" id="incentiveNav" onclick="showDashboard('incentives')" data-view="incentives">Incentive Dashboard</button></div><section id="dashboardView" class="dash-wrap" style="display:none"></section><div class="card"><div id="steps" class="stepper"></div><div class="section"><div class="sectionhead"><div class="emblem" id="sectionIcon">☎</div><div><h2 id="sectionTitle">Call Tracker Details</h2><small id="sectionSubtitle">Record the patient call</small></div></div><form id="form" class="fields" autocomplete="off" onsubmit="return false"></form><div id="review" class="review hidden"></div><div id="confirmation" class="success hidden"></div></div><div class="actions"><button class="btn" id="back" type="button">← Back</button><button class="btn primary" id="next" type="button">Next →</button></div></div></main><div class="toolbar" aria-label="Quick tools">
+<button class="tool" title="Availability" aria-label="Availability" onclick="openQuickTool('Availability')">◷</button>
+<button class="tool" title="Updates" aria-label="Updates" onclick="openQuickTool('Updates')">☷</button>
+<button class="tool" title="Scheduler" aria-label="Scheduler" onclick="openQuickTool('Scheduler')">▦</button>
+<button class="tool" title="Checker" aria-label="Checker" onclick="openQuickTool('Checker')">✓</button>
+<button class="tool" title="Refresh" aria-label="Refresh" onclick="refreshCurrentForm()">↻</button>
+<button class="tool" title="Search for Appointment" aria-label="Search for Appointment" onclick="searchAppointments()">⌕</button>
+</div>
+<div id="submitConfirmOverlay" class="confirm-overlay" role="presentation">
+<div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="submitConfirmTitle" aria-describedby="submitConfirmMessage">
+<div id="submitConfirmTitle" class="confirm-dialog-title">Confirm Submission</div>
+<div id="submitConfirmMessage" class="confirm-dialog-message">Are you sure you want to submit this appointment form? This action cannot be undone.</div>
+<div class="confirm-dialog-actions"><button type="button" id="submitConfirmCancel">Cancel</button><button type="button" id="submitConfirmYes" class="confirm-yes">Submit</button></div>
+</div></div>
+<script>
+const callFields=[['office','Office Name *','select',['','Aransas','Azle','Beaumont','Benbrook','Calallen','Crosby','Devine','Elgin','Grangerland','Huffman','Jasper','Lavaca','Liberty','Mathis','Potranco','Rio Bravo','Riverwalk','Rockdale','Sinton','Splendora','Springtown','Tidwell','Victoria','Westgreen']],['first','First Name *','text'],['last','Last Name *','text'],['dob','Date of Birth','date'],['phone','Phone Number *','tel'],['altphone','Alternate Phone','tel'],['patientType','Patient Type *','select',['','New','Existing','Other']],['group','Group *','select',['','Press 1','Press 2','CRM','Outbound','Fax']],['purpose','Purpose of Call *','select',['','Appointment','Appointment Denial','Appointment Scheduled','Rescheduling','all other request','cancel Appointment','Deactive patient','note update','Phone number update','Address update','Others','Information','Insurance Inquiry','Lab Cases','Confirmation','Complaint','Billing','Employment','Fax Message','Invalid','Marketing/Sales','Medication/RX/Request/Question','Not Contacted','Office Information','Payment','Price Inquiry','Referrals','Refund','School/Work Note Request','Spanish','Treatment Costs','Walk-In','X-Ray Request']],['callType','Call Type *','select',['','Inbound','Outbound','Missed Call Follow-up']],['addressTo','Who has to Address *','select',['','Fresh Desk','Other']],['team','Name of Team Member','text'],['requested','Date of Request Made','date'],['remarks','Offshore Remarks *','textarea']];
+// Page 1: Office Name, Group, Patient Type, Call Type in the first row.
+const callFieldOrder=['team','requested','office','group','patientType','callType','first','last','dob','phone','altphone'];
+callFields.sort((a,b)=>{const ia=callFieldOrder.indexOf(a[0]),ib=callFieldOrder.indexOf(b[0]);return (ia<0?100:ia)-(ib<0?100:ib);});
+const patientFields=[['first','First Name *','text'],['last','Last Name *','text'],['dob','Date of Birth','date'],['source','How did you hear about us?','select',['','Broken Appointments','Community Outreach','Existing Patient','Facebook','Friend/Family','Google','In House Referral','Insurance Company','Internet','Outside Sign','Overdue Hygiene','Pending Treatment List','Postcard/Mailer','Referral- Outside Location','Referral- Sister Location','Roster','Website']],['sooner','Sooner If Possible?','checkbox']];
+const apptFields=[['apptDate','Appointment Date','date'],['apptTime','Appointment Time','time'],['apptType','Type of Appointment','select',['', 'Happy Check 6 mon-2yrs', 'NP Child 3-14', 'Child Recall 3-12', 'Periodontal Maintance', '30 Day Cleaning', 'Limited Exam - In Pain (1-2 Teeth)', 'Continued Treatment Over $500', 'Continued Treatment under $500', 'Denture/Partial Adjustment', 'Denture Consultation', 'Post Op', 'Second Opinion', 'Scaling and Root Planning Procedure(Deep Cleaning', 'Gingivitis Treatment', 'Community Outreach', 'Ortho Consultation', 'Ortho Visit with more than 3 Broken Bracket', 'Ortho Adj.- 1 Hour', 'Ortho Adjustment', 'Invisalign New Tray Delivery/Scan', 'Adult Recall 13 & up', 'NP Adult - 15 & up', 'NP Adult- Adult Medicaid 21 & Up', 'Walk In']],['duration','Duration','text'],['chair','Chair','text'],['explosion','Explosion Code','text'],['esNotes','Notes to be Entered in ES','textarea']];
+const appointmentMapping={"Happy Check 6 mon-2yrs": {"chair": "Overflow", "explosion": "D0145", "duration": 30}, "NP Adult - 15 & up": {"chair": "NP", "explosion": "*NP-A", "duration": 90}, "NP Adult- Adult Medicaid 21 & Up": {"chair": "Overflow", "explosion": "*NP-A", "duration": 60}, "NP Child 3-14": {"chair": "NP", "explosion": "*NP-C", "duration": 60}, "Child Recall 3-12": {"chair": "Recall", "explosion": "*RC-C", "duration": 60}, "Adult Recall 13 & up": {"chair": "Recall", "explosion": "*RC-A", "duration": 60}, "Periodontal Maintance": {"chair": "Recall", "explosion": "PMAIN", "duration": 60}, "30 Day Cleaning": {"chair": "Recall", "explosion": "*RC-C", "duration": 60}, "Limited Exam - In Pain (1-2 Teeth)": {"chair": "Overflow", "explosion": "*ER", "duration": 60}, "Continued Treatment Over $500": {"chair": "Primary", "explosion": "NOTE IS REQUIRED", "duration": 90}, "Continued Treatment under $500": {"chair": "Overflow", "explosion": "NOTE IS REQUIRED", "duration": 60}, "Denture/Partial Adjustment": {"chair": "Overflow", "explosion": "ADJ", "duration": 60}, "Denture Consultation": {"chair": "Overflow", "explosion": "CNSLT", "duration": 60}, "Post Op": {"chair": "Overflow", "explosion": "PO", "duration": 60}, "Scaling and Root Planning Procedure(Deep Cleaning": {"chair": "NP/SRP", "explosion": "*Please make note in ES", "duration": 90}, "Ortho Consultation": {"chair": "Ortho Consult", "explosion": "CNSLT", "duration": 60}, "Ortho Visit with more than 3 Broken Bracket": {"chair": "Ortho Chair", "explosion": "NOTE IS REQUIRED", "duration": 60}, "Ortho Adjustment": {"chair": "Ortho Chair", "explosion": "D8670", "duration": 60}, "Invisalign New Tray Delivery/Scan": {"chair": "Ortho Chair", "explosion": "D8670", "duration": 60}};
+function populateAppointmentDetails(){const mapped=appointmentMapping[data.apptType];data.chair=mapped?.chair||'';data.explosion=mapped?.explosion||'';data.duration=mapped?.duration??'';}
+const insuranceFields=[['insuranceType','Insurance Type','select',['','PPO','HMO','Medicaid','Medicare','Self Pay','Other']],['insurance','Insurance Name','text'],['employer','Employer Name / Notes','text'],['subscriber','Subscriber Name','text'],['subscriberDob','Subscriber DOB','date'],['memberId','Member ID (fictional test value only)','text']];
+const questions=[['cleaning','When was your last cleaning?','text'],['dentalWork','Any history of extensive dental work?','text'],['medical','Major medical history (fictional test value only)','textarea'],['pain','Are you experiencing pain or discomfort?','select',['','Yes','No']],['pregnant','Are you pregnant?','select',['','Yes','No']]];
+const requestFields=[['requestOffice','Office Name *','select',['','Aransas','Azle','Beaumont','Benbrook','Calallen','Crosby','Devine','Elgin','Grangerland','Huffman','Jasper','Lavaca','Liberty','Mathis','Potranco','Rio Bravo','Riverwalk','Rockdale','Sinton','Splendora','Springtown','Tidwell','Victoria','Westgreen']],['requestPatient','Patient Name *','text'],['requestType','Request Type *','select',['','cancel Appointment','Deactive patient','note update','Phone number update','Address update']],['requestAppt','Appointment Date and Time','datetime-local'],['requestEsNote','ES Note','textarea'],['requestRemarks','Remarks *','textarea'],['requestAgent','Request Entered By','text'],['requestMade','Date of Request Made','date']];
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const signedInEmail=()=>window.CAPLINE_AUTH_USER?.email||window.CAPLINE_USER?.email||'';
+const emailToAgent=email=>email?email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'Not connected — Gmail sign-in required';
+const currentAgent=()=>emailToAgent(signedInEmail());
+const data={textSentToPatient:'No',requestAgent:currentAgent(),requestMade:localDate(),agent:currentAgent(),team:currentAgent(),requested:localDate()};let current=0,complete=false,callingSubmitted=false;
+let demoAppointmentId='DEMO-APT-'+String(Math.floor(Math.random()*900000)+100000);
+const addressRequired=()=>data.purpose==='Appointment Denial'||purposeGroups[2][1].includes(data.purpose);
+const remarksRequired=()=>addressRequired();
+const booking=()=>['Appointment','Appointment Scheduled','Rescheduling'].includes(data.purpose);
+const csatRequired=()=>data.group==='Press 1'&&['Schedule Appointment','Reschedule Appointment','Book Appointment'].includes(data.purpose);
+const otherRequest=()=>['Appointment Denial','all other request','cancel Appointment','Deactive patient','note update','Phone number update','Address update'].includes(data.purpose);
+const sections=()=>callingSubmitted?['Scheduling Team']:booking()?['Call Tracker','Insurance Details','Patient & Appointment Details','New Patient Questions','Review & Submit']:otherRequest()?['Call Tracker','Other Request Form','Review & Submit']:['Call Tracker','Review & Submit'];
+const fieldsFor=s=>({'Call Tracker':(data.purpose==='Rescheduling'?[...callFields.slice(0,7),['callAppt','Original Appointment Date and Time','datetime-local'],...callFields.slice(7)]:callFields).filter(f=>(f[0]!=='remarks'||remarksRequired())&&(f[0]!=='addressTo'||addressRequired())&&(f[0]!=='dob'||booking())&&(!['phone','altphone'].includes(f[0])||!['all other request','cancel Appointment','Deactive patient','note update','Phone number update','Address update'].includes(data.purpose))),'Patient & Appointment Details':[...patientFields.filter(f=>['first','last','dob'].includes(f[0])),...apptFields.slice(0,6),...patientFields.filter(f=>f[0]==='sooner'),...apptFields.slice(6),...patientFields.filter(f=>f[0]==='source')],'Insurance Details':insuranceFields,'New Patient Questions':questions,'Other Request Form':requestFields.filter(f=>f[0]!=='requestAppt'||data.purpose==='cancel Appointment')}[s]||[]);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function save(){document.querySelectorAll('#form [name]').forEach(el=>{if(el.readOnly||el.disabled)return;data[el.name]=el.type==='checkbox'?el.checked:el.value});sync();}
+function sync(){data.team=currentAgent();data.agent=currentAgent();if(data.first!==undefined||data.last!==undefined)data.patient=[data.first||'',data.last||''].filter(Boolean).join(' ');if(!csatRequired()){data.csatSent=false;}if(!(data.group==='Press 1'&&data.purpose==='Appointment Scheduled'))data.textSentToPatient='No';if(!remarksRequired()){data.remarks='';}if(!addressRequired()){data.addressTo='';}if(data.office)data.requestOffice=data.office;if(data.patient)data.requestPatient=data.patient;if(otherRequest())data.requestType=data.purpose;if(!data.team&&data.agent)data.team=data.agent;
+ // Automatically fetch repeated values from their first entry point.
+ data.requestAgent=data.team||data.agent||'Demo Agent';
+ data.requestMade=data.requested||'';
+ if(!callingSubmitted)data.schedulingAgent='Not connected — Gmail sign-in required';
+ if(data.purpose!=='Reschedule Appointment')data.callAppt='';
+ if(otherRequest()&&data.purpose==='cancel Appointment')data.requestAppt=data.callAppt||data.requestAppt||'';
+ // Original appointment time is not the new scheduled time.
+ }
+const purposeGroups=[
+ ['Appointment',['Appointment Denial','Appointment Scheduled','Rescheduling']],
+ ['All Other Requests',['cancel Appointment','Deactive patient','note update','Phone number update','Address update']],
+ ['Others',['Information','Insurance Inquiry','Lab Cases','Confirmation','Complaint','Billing','Employment','Fax Message','Invalid','Marketing/Sales','Medication/RX/Request/Question','Not Contacted','Office Information','Payment','Price Inquiry','Referrals','Refund','School/Work Note Request','Spanish','Treatment Costs','Walk-In','X-Ray Request']]
+];
+function renderPurposeOptions(selected){
+ return '<option value="">Select an option</option>'+purposeGroups.map(([heading,items])=>`<optgroup label="${esc(heading)}">${items.map(v=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${esc(v)}</option>`).join('')}</optgroup>`).join('');
+}
+function field(f){let [key,label,type,opts]=f;if(key==='dob'&&booking())label='Date of Birth *';if(sections()[current]==='Insurance Details'&&insuranceFields.some(f=>f[0]===key))label=label.replace(/\s*\*$/,'')+((key==='insuranceType'||data.insuranceType!=='Self Pay')?' *':'');if(sections()[current]==='New Patient Questions'&&['cleaning','dentalWork','medical','pain','pregnant'].includes(key))label=label.replace(/\s*\*$/,'')+' *';if(key==='phone'&&data.purpose==='all other request')label='Phone Number (Optional)';if(key==='altphone'&&data.purpose==='all other request')label='Alternate Phone (Optional)';let val=data[key]??'';if(key==='duration')val=val===''?'':Number(val)===30?'30 Minutes':Number(val)===60?'1 Hr':Number(val)===90?'1.5 Hr':String(val)+' Minutes';let locked=(['requestOffice','requestPatient','requestType','requestAgent','requestMade'].includes(key)||(sections()[current]==='Patient & Appointment Details'&&['first','last','dob'].includes(key))||(['duration','chair','explosion'].includes(key)&&sections()[current]==='Patient & Appointment Details'));let control=type==='select'?`<select name="${key}" ${locked?'disabled':''}>${key==='purpose'?renderPurposeOptions(val):opts.map(o=>`<option value="${esc(o)}" ${val===o?'selected':''}>${esc(o||'Select an option')}</option>`).join('')}</select>`:type==='textarea'?`<textarea name="${key}" placeholder="${esc(label)}">${esc(val)}</textarea>`:type==='checkbox'?`<div class="choice"><label><input type="checkbox" name="${key}" ${val?'checked':''}> Yes</label></div>`:`<input name="${key}" type="${type}" value="${esc(val)}" ${['agent','team','requested','requestAgent','requestMade'].includes(key)?'readonly':''} ${locked?'readonly':''} ${type==='number'?'min="0"':''} ${['dob','subscriberDob','apptDate'].includes(key)?'min="1900-01-01" max="2126-12-31"':''} ${['dob','subscriberDob'].includes(key)?'autocomplete="bday"':''} ${['phone','altphone'].includes(key)?'inputmode="numeric" maxlength="10" pattern="[0-9]{10}" autocomplete="off"':''} placeholder="${esc(label)}">`;if(['dob','subscriberDob','apptDate'].includes(key)){const year=String(val).slice(0,4);const invalid=year&&(!/^\d{4}$/.test(year)||Number(year)<1900||Number(year)>2126);control+=`<small class="dob-error" style="${invalid?'':'display:none'}" data-error-for="${key}">Invalid year &quot;${esc(year)}&quot;. Year must be between 1900 and 2126</small>`;}return `<label class="field field-${key} ${['remarks','esNotes','medical','requestEsNote','requestRemarks'].includes(key)?'wide':''}" ${locked?'style="opacity:.48"':''}>${esc(label)}${control}</label>`}
+function updateSubmitState(){const b=document.getElementById('next');if(sections()[current]==='Review & Submit'&&csatRequired()){b.disabled=!data.csatSent;b.title=data.csatSent?'':'Confirm CSAT sent to enable submission';}else if(!complete){b.disabled=false;b.title='';}}
+function render(){if(callingSubmitted){if(openedSchedulingRecordId && demoRole!=="calling")return renderScheduling();return renderCallingHandoff();}document.getElementById('next').style.display='';sync();document.querySelector(".toolbar").style.display="grid";requestAnimationFrame(positionQuickToolbar);const ss=sections();if(current>=ss.length)current=ss.length-1;let s=ss[current];document.getElementById('steps').innerHTML=ss.map((n,i)=>`<div class="step ${i===current?'on':i<current?'done':''}"><div class="circle">${i<current?'✓':i+1}</div><strong>${esc(n)}</strong></div>`).join('');document.getElementById('sectionTitle').textContent=s;document.getElementById('sectionSubtitle').textContent=s==='Call Tracker'?'Enter patient call information':s==='Other Request Form'?'Submit cancellation and other request types':s==='Review & Submit'?'Review the demo record before finishing':s==='Final Scheduling'?'Complete appointment scheduling details':'Enter '+s.toLowerCase();document.getElementById('sectionIcon').textContent=s==='Call Tracker'?'☎':s==='Other Request Form'?'▤':s==='Insurance Details'?'✚':s==='Review & Submit'?'✓':s==='Final Scheduling'?'📅':'▣';document.getElementById('form').classList.toggle('hidden',s==='Review & Submit'||s==='Final Scheduling'||complete);document.getElementById('review').classList.toggle('hidden',(s!=='Review & Submit'&&s!=='Final Scheduling')||complete);document.getElementById('confirmation').classList.toggle('hidden',!complete);document.getElementById('back').disabled=current===0||complete;document.getElementById('next').textContent=s==='Final Scheduling'?'Submit ✓':s==='Review & Submit'?'Submit ✓':`Next: ${ss[current+1]||'Review'} →`;document.getElementById('next').disabled=complete;if(complete){document.getElementById('confirmation').innerHTML='✓ Demo completed. '+(booking()?'Demo Appointment ID: '+esc(demoAppointmentId)+'. ':'')+'No appointment, request, or call record was transmitted or saved.<p><button class="btn" onclick="startNewPurposeTest()">Start New Form</button></p>';return}if(s==='Review & Submit'){const press1=csatRequired();const csatBlock=`<div class="csat-panel"><h3>CSAT Confirmation — Press 1 Only</h3><p class="csat-help">${press1?'Confirm CSAT was sent before submitting the appointment.':'CSAT confirmation applies only to Press 1 appointment scheduling.'}</p><label class="csat-check ${press1?'':'csat-locked'}"><input id="csatSent" type="checkbox" ${data.csatSent?'checked':''} ${press1?'':'disabled'}> <span>✓ CSAT has been sent to the patient</span></label><small>${press1?'Required for Press 1 appointment submission. This demo does not send CSAT messages.':'Press 2 and all other groups cannot edit these checkboxes.'}</small></div>`;let groups=(booking()||otherRequest())?ss.filter(v=>v!=='Review & Submit'&&v!=='Final Scheduling'):['Call Tracker'];document.getElementById('review').innerHTML=(booking()?`<div class="review-topline"><div class="review-id"><h3>Appointment ID</h3><small>Demo ID — not a confirmed booking</small><p><strong>${esc(demoAppointmentId)}</strong></p></div>${press1?csatBlock:''}</div>`:'')+`<h3 class="review-unified-heading">Appointment Details</h3>${data.group==='Press 1'&&data.purpose==='Appointment Scheduled'?`<div class="patient-text-confirm"><div class="patient-text-label">Text Sent to Patient for NPP/CSAT:</div><div class="patient-text-options"><label><input type="radio" name="textSentToPatient" value="Yes" ${data.textSentToPatient==='Yes'?'checked':''}> Yes</label><label><input type="radio" name="textSentToPatient" value="No" ${data.textSentToPatient!=='Yes'?'checked':''}> No</label></div></div>`:''} `+groups.map(group=>`<dl>${fieldsFor(group).filter(f=>data[f[0]]!==undefined&&data[f[0]]!=='').map(f=>`<div><dt>${esc(f[1])}</dt><dd>${esc(typeof data[f[0]]==='boolean'?(data[f[0]]?'Yes':'No'):data[f[0]])}</dd></div>`).join('')||'<div><dd>Not entered</dd></div>'}</dl>`).join('');document.querySelectorAll('#review input[name="textSentToPatient"]').forEach(el=>el.addEventListener('change',()=>{data.textSentToPatient=el.value;}));document.querySelectorAll('#review .csat-panel input').forEach(el=>el.addEventListener('change',()=>{data[el.id]=el.checked;updateSubmitState();}));updateSubmitState();return}document.getElementById('form').classList.toggle('call-first-row',s==='Call Tracker');document.getElementById('form').classList.toggle('appointment-row-layout',s==='Patient & Appointment Details');document.getElementById('form').innerHTML=((s==='Patient & Appointment Details'||s==='Insurance Details')&&data.purpose==='Appointment Scheduled'?`<section class="providers-panel" id="providersPanel" aria-live="polite"><div class="providers-heading"><span class="providers-icon">♟</span><div><strong>Available Providers</strong><small>Doctors and hygienists available for the selected date</small></div></div><div id="providerContent"></div></section>`:'')+fieldsFor(s).map(field).join('');if(s==='Patient & Appointment Details'||s==='Insurance Details')updateProviderPanel();if(s==='Insurance Details'){
+  updateInsuranceRequiredLabels();
+  document.querySelector('#form [name="insuranceType"]')?.addEventListener('change',event=>{
+    data.insuranceType=event.target.value;
+    updateInsuranceRequiredLabels();
+  });
+}
+document.querySelectorAll('#form input[name="dob"]').forEach(el=>el.addEventListener('change',()=>{if(el.value&&!/^\d{4}-\d{2}-\d{2}$/.test(el.value)){el.value='';data.dob='';alert('Please enter a DOB with exactly 4 digits in the year.');}}));document.querySelectorAll('#form input[name="apptDate"]').forEach(el=>{
+  const error=document.querySelector('[data-error-for="apptDate"]');
+  const check=()=>{
+    const value=el.value;
+    const year=String(value||'').split('-')[0];
+    const invalid=!!value&&(!/^\d{4}-\d{2}-\d{2}$/.test(value)||Number(year)<1900||Number(year)>2126);
+    el.setCustomValidity(''); // Use the same inline validation as DOB, not a browser popup.
+    if(error){error.textContent=invalid?'Invalid year "'+year+'". Year must be between 1900 and 2126':'';error.style.display=invalid?'block':'none';}
+    el.style.borderColor=invalid?'#e34b67':'';
+    return !invalid;
+  };
+  el.addEventListener('input',check);
+  el.addEventListener('change',()=>{if(!check()){el.value='';data.apptDate='';if(error)error.style.display='none';updateProviderPanel();}});
+});document.querySelectorAll('#form input[name="phone"], #form input[name="altphone"]').forEach(el=>el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,10);data[el.name]=el.value;}));document.querySelectorAll('#form [name]').forEach(el=>el.addEventListener('change',()=>{save();if(el.name==='apptDate'){updateProviderPanel();}if(el.name==='apptType'){populateAppointmentDetails();render();return;}if(el.name==='group'){data.csatSent=false;}if(el.name==='purpose'||el.name==='group'){sync();render()}}));}
+function updateProviderPanel(){
+ const panel=document.getElementById('providersPanel');if(!panel)return;
+ const office=document.querySelector('#form [name="office"]')?.value||data.office||'';
+ const date=document.querySelector('#form [name="apptDate"]')?.value||data.apptDate||'';
+ const content=document.getElementById('providerContent');
+ if(!office||!date){content.innerHTML='<p class="providers-wait">Select an Office Name and Appointment Date to view provider information.</p>';return;}
+ const slots=['DOCTOR 1','DOCTOR 2','HYGIENIST 1','HYGIENIST 2'];
+ content.innerHTML=`<div class="providers-grid">${slots.map((name,i)=>`<div class="provider-tile"><small>${name}</small><strong>${i===0?'Dr. Truong, Terry (GEN)':'Not available'}</strong></div>`).join('')}</div><p class="providers-demo-note">Illustrative provider display only — not live availability for ${esc(office)} on ${esc(date)}.</p>`;
+}
+function validateNewPatientQuestions(){
+  const required=[['cleaning','When was your last cleaning?'],['dentalWork','Any history of extensive dental work?'],['medical','Major medical history'],['pain','Are you experiencing pain or discomfort?'],['pregnant','Are you pregnant?']];
+  for(const [key,label] of required){
+    const value=String(data[key]??'').trim();
+    const el=document.querySelector('#form [name="'+key+'"]');
+    if(!value){
+      if(el){el.style.borderColor='#e34b67';el.setAttribute('aria-invalid','true');el.focus();}
+      alert('Please complete the required field: '+label);
+      return false;
+    }
+    if(el){el.style.borderColor='';el.removeAttribute('aria-invalid');}
+  }
+  return true;
+}
+function updateInsuranceRequiredLabels(){
+  const selfPay=document.querySelector('#form [name="insuranceType"]')?.value==='Self Pay';
+  document.querySelectorAll('#form .field').forEach(wrapper=>{
+    const el=wrapper.querySelector('[name]');
+    if(!el||!insuranceFields.some(f=>f[0]===el.name))return;
+    const label=wrapper.querySelector('label');
+    if(label){const original=insuranceFields.find(f=>f[0]===el.name)[1];label.textContent=original+((el.name==='insuranceType'||!selfPay)?' *':'');}
+    el.required=el.name==='insuranceType'||!selfPay;
+    if(selfPay&&el.name!=='insuranceType'){el.removeAttribute('aria-invalid');el.style.borderColor='';}
+  });
+}
+function validateInsuranceDetails(){
+  // Self Pay requires only Insurance Type; remaining insurance fields are optional.
+  if(data.insuranceType==='Self Pay')return true;
+  for(const [key,label] of insuranceFields){
+    const el=document.querySelector('#form [name="'+key+'"]');
+    const value=String(data[key]??'').trim();
+    if(!value){if(el){el.style.borderColor='#e34b67';el.setAttribute('aria-invalid','true');el.focus();}alert('Please complete the required Insurance Details field: '+label);return false;}
+    if(key==='subscriberDob'){
+      const year=Number(value.slice(0,4));
+      const d=new Date(value+'T00:00:00');
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||year<1900||year>2126||Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==value){
+        if(el){el.style.borderColor='#e34b67';el.focus();}alert('Subscriber DOB must be a valid date with a four-digit year between 1900 and 2126.');return false;
+      }
+    }
+    if(el){el.style.borderColor='';el.removeAttribute('aria-invalid');}
+  }
+  return true;
+}
+function validate(){if(sections()[current]==='Insurance Details')return validateInsuranceDetails();if(sections()[current]==='New Patient Questions')return validateNewPatientQuestions();if(sections()[current]==='Patient & Appointment Details'&&data.apptDate){const d=String(data.apptDate);const y=d.split('-')[0];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||y.length!==4||Number(y)<1900||Number(y)>2126){alert('Appointment Date must use a four-digit year between 1900 and 2126.');document.querySelector('[name="apptDate"]')?.focus();return false;}}if(sections()[current]==='Other Request Form'){for(let key of ['requestOffice','requestPatient','requestType','requestRemarks']){if(!String(data[key]??'').trim()){let e=document.querySelector(`[name="${key}"]`);if(e){e.focus();e.style.borderColor='#e34b67'}alert('Please complete required Other Request field: '+(requestFields.find(f=>f[0]===key)?.[1]||key));return false}}return true}if(current!==0)return true;for(let key of ['office','first','last',...(booking()?['dob']:[]),...(['all other request','cancel Appointment','Deactive patient','note update','Phone number update','Address update'].includes(data.purpose)?[]:['phone']),'patientType','group','purpose','callType',...(addressRequired()?['addressTo']:[])]){if(!String(data[key]??'').trim()){let e=document.querySelector(`[name="${key}"]`);if(e){e.focus();e.style.borderColor='#e34b67'}alert('Please complete the required Call Tracker field: '+(callFields.find(f=>f[0]===key)?.[1]||key));return false}}if(booking()&&!/^\d{4}-\d{2}-\d{2}$/.test(String(data.dob||''))){alert('Date of Birth must have a four-digit year (YYYY).');document.querySelector('[name="dob"]')?.focus();return false}if(booking()&&(!/^\d{4}-\d{2}-\d{2}$/.test(String(data.dob||''))||Number(String(data.dob).slice(0,4))<1900||Number(String(data.dob).slice(0,4))>2126)){alert('Date of Birth: year must be between 1900 and 2126.');document.querySelector('[name="dob"]')?.focus();return false}for(const key of (['all other request','cancel Appointment','Deactive patient','note update','Phone number update','Address update'].includes(data.purpose)?[]:['phone','altphone'])){const value=String(data[key]??'');if((key==='phone'||value.length>0)&&!/^[0-9]{10}$/.test(value)){const el=document.querySelector(`[name="${key}"]`);if(el){el.focus();el.style.borderColor='#e34b67'}alert((key==='phone'?'Phone Number':'Alternate Phone Number')+' must contain exactly 10 digits (numbers only).');return false}}if(remarksRequired()&&!String(data.remarks??'').trim()){const e=document.querySelector('[name="remarks"]');if(e){e.focus();e.style.borderColor='#e34b67'}alert('Please complete the required Call Tracker field: Offshore Remarks');return false}return true}
+function go(i){save();if(i>current&&!validate())return;current=Math.max(0,Math.min(i,sections().length-1));render();window.scrollTo({top:0,behavior:'smooth'})}
+function jump(s){save();let i=sections().indexOf(s);if(i<0){alert('This section is not available for the selected call purpose.');return}go(i)}
+function refreshCurrentForm(){
+  // Reset the entire in-progress record, regardless of current step or selected field.
+  if(!window.confirm('Reset Form? All unsaved entries on every page will be cleared and you will return to Step 1 — Call Tracker. Submitted dashboard records will be kept.')) return;
+  Object.keys(data).forEach(key=>delete data[key]);
+  Object.assign(data,{textSentToPatient:'No',requestAgent:currentAgent(),requestMade:localDate(),agent:currentAgent(),team:currentAgent(),requested:localDate()});
+  current=0; complete=false; callingSubmitted=false; openedSchedulingRecordId=null; demoAppointmentId="CAP-"+Date.now().toString(36).toUpperCase(); activeDashboard='form';
+  document.getElementById('submitConfirmOverlay')?.classList.remove('open');
+  document.getElementById('dashboardView').style.display='none';
+  document.querySelector('.main>.card').style.display='';
+  document.querySelector('.toolbar').style.display='grid';
+  setDashboardNav(); render();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function resetForm(){if(!confirm('Clear this demo and start again?'))return;for(let k of Object.keys(data))delete data[k];Object.assign(data,{requestAgent:currentAgent(),requestMade:localDate(),agent:currentAgent(),team:currentAgent(),requested:localDate()});complete=false;callingSubmitted=false;openedSchedulingRecordId=null;demoAppointmentId="CAP-"+Date.now().toString(36).toUpperCase();current=0;render()}
+let demoRole="admin";
+let openedSchedulingRecordId=null;
+let editingCallingRecordId=null;
+let viewingCallingRecordId=null;
+document.getElementById('demoRole').addEventListener('change',e=>{demoRole=e.target.value;editingCallingRecordId=null;viewingCallingRecordId=null;updateIncentiveAccess();if(demoRole==='scheduling'){openedSchedulingRecordId=null;callingSubmitted=false;complete=false;showDashboard('appointments');}else if(activeDashboard==='incentives'&&demoRole!=='admin'){showDashboard('calls');}else if(activeDashboard!=='form')renderDashboard();else render();});
+function renderCallingHandoff(){
+ document.querySelector('.toolbar').style.display='none';
+ document.getElementById('steps').innerHTML='<div class="step done"><div class="circle">✓</div><strong>Submitted</strong></div>';
+ document.getElementById('sectionTitle').textContent='Appointment Submission Complete';
+ document.getElementById('sectionSubtitle').textContent='Your request has been handed off to the Scheduling Team';
+ document.getElementById('sectionIcon').textContent='✓';
+ document.getElementById('form').classList.add('hidden');
+ document.getElementById('review').classList.remove('hidden');
+ document.getElementById('confirmation').classList.add('hidden');
+ document.getElementById('back').disabled=true;
+ document.getElementById('next').style.display='none';
+ document.getElementById('review').innerHTML='<div class="success"><h3>✓ Submission Completed</h3><p>Your form has been submitted successfully.</p>'+(recordCategory(data.purpose)==='appointment'?'<p><strong>Appointment ID:</strong> '+esc(demoAppointmentId)+'</p>':'')+'<p>To view the submitted record, use the dashboard tabs above.</p><button type="button" class="btn primary" id="newCallDemo">New Form</button></div>';
+ document.getElementById('newCallDemo').onclick=startNewPurposeTest;
+}
+function renderScheduling(){
+ // Keep the floating navigation sidebar available on the Scheduling Team page.
+ document.querySelector('.toolbar').style.display='grid';
+ document.getElementById('steps').innerHTML='<div class="step done"><div class="circle">✓</div><strong>Submitted</strong></div><div class="step on"><div class="circle">2</div><strong>Scheduling Team</strong></div>';
+ document.getElementById('sectionTitle').textContent='Scheduling Team — Appointment Handoff';
+ document.getElementById('sectionSubtitle').textContent='Calling Team submission is locked; scheduling details are entered separately';
+ document.getElementById('sectionIcon').textContent='📅';
+ document.getElementById('form').classList.add('hidden');
+ document.getElementById('review').classList.toggle('hidden',complete);
+ document.getElementById('confirmation').classList.toggle('hidden',!complete);
+ document.getElementById('back').disabled=true;
+ document.getElementById('next').disabled=complete;
+ document.getElementById('next').style.display='none';
+ document.getElementById('next').textContent='Submit Scheduling';
+ if(complete){document.getElementById('confirmation').innerHTML='✓ Scheduling Completed<p><button class="btn" onclick="startNewPurposeTest()">Start New Form</button></p>';return;}
+  const readOnlyField=(label,value)=>`<label class="schedule-view-field"><span>${esc(label)}</span><div class="schedule-view-value">${esc(value===undefined||value===null||value===''?'—':value)}</div></label>`;
+  const section=(title,fields,cls='')=>`<section class="schedule-view-section"><h3>${esc(title)}</h3><div class="schedule-view-grid ${cls}">${fields.map(([label,value])=>label==='Notes to be Entered in ES'?`<div style="grid-column:1/-1">${readOnlyField(label,value)}</div>`:readOnlyField(label,value)).join('')}</div></section>`;
+  const durationLabel= data.duration==30?'30 Minutes':data.duration==60?'1 Hr':data.duration==90?'1.5 Hr':data.duration||'';
+  const patientSection=section('Patient Details',[
+    ['Office Name',data.office],['First Name',data.first],['Last Name',data.last],
+    ['Date of Birth',data.dob],['Phone Number',data.phone],['Alternate Phone Number',data.altphone]
+  ]);
+  const appointmentSection=section('Appointment Details',[
+    ['Appointment Date',data.apptDate],['Appointment Time',data.apptTime],['Type of Appointment',data.apptType],
+    ['Duration',durationLabel],['Chair',data.chair],['Explosion Code',data.explosion],
+    ['Sooner If Possible',data.sooner?'Yes':'No'],
+    ['Notes to be Entered in ES',data.esNotes]
+  ]);
+  const insuranceSection=section('Insurance Details',insuranceFields.map(([key,label])=>[label,data[key]]));
+  const questionSection=section('New Patient Questions',questions.map(([key,label])=>[label,data[key]]));
+  // The All Other Requests handoff has its own complete read-only request summary.
+  // Dates appear only when a date was actually supplied by the Calling Agent.
+  if(allOtherPurposeValues.includes(data.purpose)){
+    const requestInfo=section('Call & Patient Details',[
+      ['Name of Team Member',data.agent||data.teamMember||data.team],
+      ['Date of Request Made',data.requestMade||data.date],
+      ['Office Name',data.office],['Group',data.group],
+      ['Patient Type',data.patientType],['Call Type',data.callType],
+      ['First Name',data.first],['Last Name',data.last],
+      ['Purpose of Call',data.purpose]
+    ]);
+    const requestDateTime=data.requestAppt || [data.originalApptDate,data.originalApptTime].filter(Boolean).join(' ');
+    const requestDetails=[
+      ['Office Name',data.requestOffice||data.office],
+      ['Patient Name',data.requestPatient||[data.first,data.last].filter(Boolean).join(' ')],
+      ['Request Type',data.requestType||data.purpose],
+      ...(requestDateTime ? [['Appointment Date and Time',requestDateTime]] : [['Appointment Date and Time','Not provided']]),
+      ['ES Note',data.requestEsNote||data.esNote],
+      ['Remarks',data.requestRemarks],
+      ['Request Entered By',data.requestAgent||data.agent||data.teamMember],
+      ['Date of Request Made',data.requestMade||data.date]
+    ];
+    const schedulingBlock=`<section class="schedule-view-section schedule-edit-section"><h3>Scheduling Details</h3><p class="schedule-lock-note">Calling Team details are read-only. Scheduling Team may complete the fields below.</p><label class="field">Scheduling Agent Name (auto-fetched)<input readonly value="${esc(data.schedulingAgent||'Not connected — Gmail sign-in required')}"></label><label class="field">Patient ESID *<input id="patientESID" required type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Enter Patient ESID (numbers only)" value="${esc(data.patientESID||'')}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></label><label class="field">Schedule Status *<select id="scheduleStatus"><option value="">Select status</option>${['Scheduled','Rescheduled','Pending','Unable to Schedule','Cancelled'].map(v=>`<option ${data.scheduleStatus===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="field">Remarks *<textarea id="scheduleRemarks" placeholder="Enter scheduling remarks">${esc(data.schedulingRemarks||'')}</textarea></label><div style="display:flex;justify-content:center;margin-top:18px"><button type="button" id="scheduleSubmitAction" class="btn" style="background:#7654C8;color:#fff;padding:12px 26px;border-radius:10px">Submit Scheduling</button></div></section>`;
+    document.getElementById('sectionTitle').textContent='Scheduling Team — All Other Request';
+    document.getElementById('sectionSubtitle').textContent='Review the submitted request and update scheduling';
+    document.getElementById('review').innerHTML=`<h3 class="review-unified-heading">Submitted All Other Request Details</h3><p class="schedule-lock-note">Request ID: ${esc(demoAppointmentId)} — Calling Team entries are read-only.</p>${section('Request Details',requestDetails,'request-two-columns')}${schedulingBlock}`;
+    document.getElementById('scheduleSubmitAction').addEventListener('click',submitScheduling);
+    return;
+  }
+  document.getElementById('review').innerHTML=`<h3 class="review-unified-heading">Submitted Appointment Details</h3><p class="schedule-lock-note">Calling Team details are read-only. Appointment ID: ${esc(demoAppointmentId)}</p>${patientSection}${appointmentSection}${insuranceSection}${questionSection}<section class="schedule-view-section schedule-edit-section"><h3>Scheduling Details</h3><p class="schedule-lock-note">Scheduling Team may update the fields below.</p><label class="field">Scheduling Agent Name (auto-fetched)<input readonly value="${esc(data.schedulingAgent||'Not connected — Gmail sign-in required')}"></label><label class="field">Patient ESID *<input id="patientESID" required type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Enter Patient ESID (numbers only)" value="${esc(data.patientESID||'')}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></label><label class="field">Schedule Status *<select id="scheduleStatus"><option value="">Select status</option>${['Scheduled','Rescheduled','Pending','Unable to Schedule','Cancelled'].map(v=>`<option ${data.scheduleStatus===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="field">Remarks *<textarea id="scheduleRemarks" placeholder="Enter scheduling remarks">${esc(data.schedulingRemarks||'')}</textarea></label><div style="display:flex;justify-content:center;margin-top:18px"><button type="button" id="scheduleSubmitAction" class="btn" style="background:#7654C8;color:#fff;padding:12px 26px;border-radius:10px">Submit Scheduling</button></div></section>`;
+ document.getElementById('scheduleSubmitAction').addEventListener('click',submitScheduling);
+}
+function submitScheduling(){
+ const status=document.getElementById('scheduleStatus');
+ const remarks=document.getElementById('scheduleRemarks');
+ const esid=document.getElementById('patientESID');
+ if(!status||!remarks){alert('Scheduling form is not available. Please reopen the Scheduling Team page.');return;}
+ data.scheduleStatus=status.value;
+ data.schedulingRemarks=remarks.value.trim();
+ data.patientESID=(esid?.value||'').replace(/[^0-9]/g,'');
+ if(esid && esid.value!==data.patientESID){esid.value=data.patientESID;alert('Patient ESID must contain numbers only.');esid.focus();return;}
+ if(!data.patientESID){alert('Please enter Patient ESID before submitting scheduling.');esid?.focus();return;}
+ if(!data.scheduleStatus){alert('Please select Schedule Status.');status.focus();return;}
+ if(!data.schedulingRemarks){alert('Please enter scheduling remarks.');remarks.focus();return;}
+ showSubmitConfirmation();
+}
+function showSubmitConfirmation(){
+ const overlay=document.getElementById('submitConfirmOverlay');
+ document.getElementById('submitConfirmMessage').textContent=callingSubmitted?'Are you sure you want to submit the scheduling update? This action cannot be undone.':'Are you sure you want to submit this appointment form? This action cannot be undone.';
+ overlay.classList.add('open');
+ document.getElementById('submitConfirmCancel').focus();
+}
+document.getElementById('submitConfirmCancel').onclick=()=>document.getElementById('submitConfirmOverlay').classList.remove('open');
+
+// Offline demo dashboards. Records are stored only in this browser for testing.
+const caplineDashboardKey='capline-dashboard-demo-v1';
+const allOtherPurposeValues=['cancel Appointment','Deactive patient','note update','Phone number update','Address update'];
+const recordCategory=purpose=>allOtherPurposeValues.includes(purpose)?'other':(['Appointment','Appointment Scheduled','Rescheduling'].includes(purpose)?'appointment':'call');
+let activeDashboard='form';
+function dashboardRecords(){try{return JSON.parse(localStorage.getItem(caplineDashboardKey)||'[]')}catch(e){return []}}
+function persistDemoRecord(stage){
+ const records=dashboardRecords();let rec=records.find(r=>r.id===demoAppointmentId);
+ if(!rec){rec={id:demoAppointmentId,created:new Date().toISOString(),type:recordCategory(data.purpose),calling:{...data},status:'Pending Scheduling'};records.unshift(rec)}
+ if(stage==='calling'){rec.calling={...data};rec.type=recordCategory(data.purpose);}
+ if(stage==='scheduling'){rec.scheduling={status:data.scheduleStatus||'',remarks:data.schedulingRemarks||'',patientESID:data.patientESID||'',updated:new Date().toISOString()};rec.status=data.scheduleStatus||'Updated'}
+ try{localStorage.setItem(caplineDashboardKey,JSON.stringify(records))}catch(e){console.warn('Local demo storage unavailable',e)}
+}
+function dashEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dashboardAllowed(){return true}
+function startNewPurposeTest(){
+ document.querySelector('.calling-edit-notice')?.remove();
+ // Preserve previously submitted dashboard records, but clear the active draft.
+ Object.keys(data).forEach(k=>delete data[k]);
+ Object.assign(data,{textSentToPatient:'No',requestAgent:currentAgent(),requestMade:localDate(),agent:currentAgent(),team:currentAgent(),requested:localDate()});
+ current=0;complete=false;callingSubmitted=false;openedSchedulingRecordId=null;editingCallingRecordId=null;viewingCallingRecordId=null;
+ demoAppointmentId='CAP-'+Date.now().toString(36).toUpperCase();
+ document.getElementById('submitConfirmOverlay')?.classList.remove('open');
+ showTrackerForm();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function showTrackerForm(){if(demoRole==='scheduling'&&!openedSchedulingRecordId){showDashboard('appointments');return;}activeDashboard='form';document.querySelector('.toolbar').style.display='grid';document.getElementById('dashboardView').style.display='none';document.querySelector('.main>.card').style.display='';setDashboardNav();render()}
+function updateIncentiveAccess(){const n=document.getElementById('incentiveNav');if(n)n.style.display=demoRole==='admin'?'':'none';const f=document.querySelector('#dashboardNav [data-view="form"]');if(f)f.style.display=demoRole==='scheduling'?'none':'';const c=document.querySelector('#dashboardNav [data-view="calls"]');if(c)c.style.display=demoRole==='scheduling'?'none':'';}
+function showDashboard(which){if(which==='calls'&&demoRole==='scheduling'){which='appointments';}if(which==='incentives'&&demoRole!=='admin'){alert('Incentive Dashboard is available to Admin only.');return;}if(activeDashboard==='form' && !callingSubmitted && !complete){save();}activeDashboard=which;document.querySelector('.main>.card').style.display='none';document.querySelector('.toolbar').style.display='none';document.getElementById('dashboardView').style.display='block';setDashboardNav();renderDashboard()}
+function dashboardForPurpose(purpose){
+  // The Calling Tracker dashboard includes every submitted call; specialist dashboards
+  // are selected by the purpose of the current or most recently submitted record.
+  const appointmentPurposes=['Appointment','Appointment Scheduled','Rescheduling'];
+  const otherRequestPurposes=['Appointment Denial','all other request','cancel Appointment','Deactive patient','note update','Phone number update','Address update'];
+  if(appointmentPurposes.includes(purpose))return 'appointments';
+  if(otherRequestPurposes.includes(purpose))return 'others';
+  return 'calls';
+}
+// Keep the right toolbar anchored to the viewport, not the scrolling form.
+function positionQuickToolbar(){
+  const bar=document.querySelector('.toolbar');
+  const formCard=document.querySelector('.main > .card');
+  if(!bar || !formCard || getComputedStyle(bar).display==='none')return;
+  // Never let the toolbar appear above the appointment form's visible top.
+  // Once the form scrolls higher, keep the toolbar centered in the viewport.
+  const rect=formCard.getBoundingClientRect();
+  const barHeight=bar.offsetHeight || 320;
+  const centered=Math.max(12,(window.innerHeight-barHeight)/2);
+  const top=Math.min(Math.max(centered,rect.top+18),Math.max(12,window.innerHeight-barHeight-12));
+  bar.style.setProperty('--toolbar-position',top+'px');
+}
+window.addEventListener('scroll',positionQuickToolbar,{passive:true});
+window.addEventListener('resize',positionQuickToolbar);
+function openQuickTool(name){
+  alert(name+' integration is not connected yet. This shortcut will be enabled when the relevant source is configured.');
+}
+function searchAppointments(){
+  showDashboard('appointments');
+  const input=document.getElementById('dashSearch');
+  if(input){input.focus();input.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+function openDashboardShortcut(search){
+  // Available to Calling Agents, Scheduling Agents, and Admins.
+  // Follow the selected/submitted Purpose of Call, not a fixed dashboard.
+  let purpose=data.purpose;
+  if(!purpose){const last=dashboardRecords()[0];purpose=last?.calling?.purpose||'';}
+  showDashboard(dashboardForPurpose(purpose));
+  if(search){const input=document.getElementById('dashSearch');if(input){input.focus();input.scrollIntoView({behavior:'smooth',block:'center'});}}
+  else{window.scrollTo({top:0,behavior:'smooth'});}
+}
+function setDashboardNav(){document.querySelectorAll('#dashboardNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===activeDashboard))}
+function showDashboardNotice(message){
+ const host=document.getElementById('dashboardView');
+ const old=host.querySelector('.handoff-notice');if(old)old.remove();
+ const note=document.createElement('div');note.className='handoff-notice';note.setAttribute('role','status');note.textContent=message;
+ host.prepend(note);
+}
+function callingRecordLocked(record){
+ // Pending means the scheduling agent has already taken ownership.
+ return ['Scheduled','Pending'].includes(record.status);
+}
+function openSubmittedRecord(recordId){
+ const record=dashboardRecords().find(r=>r.id===recordId);
+ if(!record){alert('This submitted record is no longer available.');return;}
+ if(demoRole==='calling'){
+   Object.keys(data).forEach(k=>delete data[k]);Object.assign(data,record.calling);
+   demoAppointmentId=record.id;
+   openedSchedulingRecordId=null;complete=false;current=0;
+   if(callingRecordLocked(record)){
+     viewingCallingRecordId=record.id;editingCallingRecordId=null;callingSubmitted=true;
+     showTrackerForm();renderCallingReadOnly(record);
+   }else{
+     editingCallingRecordId=record.id;viewingCallingRecordId=null;callingSubmitted=false;
+     showTrackerForm();
+     showFormEditNotice('Editing submitted record '+record.id+'. Changes will update this record, not create a duplicate.');
+   }
+   return;
+ }
+ Object.keys(data).forEach(k=>delete data[k]);Object.assign(data,record.calling);
+ demoAppointmentId=record.id;
+ editingCallingRecordId=null;viewingCallingRecordId=null;
+ callingSubmitted=true;openedSchedulingRecordId=record.id;
+ complete=false;current=0;
+ data.scheduleStatus=record.scheduling?.status||'';
+ data.schedulingRemarks=record.scheduling?.remarks||'';
+ data.patientESID=record.scheduling?.patientESID||'';
+ activeDashboard='form';
+ document.getElementById('dashboardView').style.display='none';
+ document.querySelector('.main>.card').style.display='';
+ setDashboardNav();render();window.scrollTo({top:0,behavior:'instant'});
+}
+function showFormEditNotice(message){
+ const host=document.querySelector('.main>.card');
+ let note=host.querySelector('.calling-edit-notice');
+ if(!note){note=document.createElement('div');note.className='calling-edit-notice';note.style.cssText='padding:12px;margin:10px 16px;background:#f4efff;border:1px solid #7654C8;border-radius:8px;color:#3e2476';host.prepend(note)}
+ note.textContent=message;
+}
+function renderCallingReadOnly(record){
+ document.querySelector('.toolbar').style.display='none';
+ document.getElementById('steps').innerHTML='<div class="step done"><div class="circle">✓</div><strong>Submitted</strong></div>';
+ document.getElementById('sectionTitle').textContent='Submitted Record — View Only';
+ document.getElementById('sectionSubtitle').textContent='Scheduling status: '+record.status+'. Calling Team changes are locked.';
+ document.getElementById('form').classList.add('hidden');
+ document.getElementById('review').classList.remove('hidden');
+ document.getElementById('confirmation').classList.add('hidden');
+ document.getElementById('back').disabled=true;
+ document.getElementById('next').style.display='none';
+ const details=Object.entries(record.calling).filter(([k,v])=>v!==''&&v!==null&&typeof v!=='object').map(([k,v])=>'<div><dt>'+dashEscape(k.replace(/([A-Z])/g,' $1'))+'</dt><dd>'+dashEscape(v)+'</dd></div>').join('');
+ document.getElementById('review').innerHTML='<h3>Submitted Details — Read Only</h3><dl>'+details+'</dl><p><button type="button" class="btn" id="returnToDash">Back to Dashboard</button></p>';
+ document.getElementById('returnToDash').onclick=()=>showDashboard(record.type==='appointment'?'appointments':'others');
+}
+
+function renderIncentiveDashboard(){
+ if(demoRole!=='admin'){showDashboard('appointments');return;}
+ const host=document.getElementById('dashboardView');
+ const all=dashboardRecords().filter(r=>r&&r.calling);
+ const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const dateOf=r=>String(r.calling.requested||r.calling.requestMade||(r.created||'').slice(0,10)||'');
+ const agentOf=r=>r.calling.team||r.calling.agent||'Not connected';
+ const isScheduledPurpose=r=>String(r.calling.purpose||'').trim().toLowerCase()==='appointment scheduled';
+ const offices=[...new Set(all.map(r=>r.calling.office).filter(Boolean))].sort();
+ const agents=[...new Set(all.map(agentOf))].sort();
+ const opts=(values,allLabel)=>'<option value="">'+allLabel+'</option>'+values.map(v=>'<option value="'+escape(v)+'">'+escape(v)+'</option>').join('');
+ host.innerHTML='<div class="dash-hero"><div><h2>▣ &nbsp; Incentive Dashboard</h2><p>Admin-only CSV export of Call Tracker calls and Appointment Scheduled entries</p></div><div class="dash-hero-actions"><button type="button" class="dash-round export" id="incentiveExport" title="Download CSV" aria-label="Download incentive records as CSV">⬇</button></div></div>'+
+ '<div class="dash-filter-panel"><div class="dash-filter-grid"><label>Office Name<select id="incOffice">'+opts(offices,'All Offices')+'</select></label><label>From Date<input type="date" id="incFrom"></label><label>To Date<input type="date" id="incTo"></label><label>Calling Agent<select id="incAgent">'+opts(agents,'All Agents')+'</select></label><label>Source<select id="incSource"><option value="">All Entries</option><option value="call">Call Tracker</option><option value="appointment">Appointment Scheduled</option></select></label><button type="button" class="dash-reset" id="incReset">↻ Reset</button></div></div>'+
+ '<div id="incStats" class="incentive-stats"></div><div class="dash-search-row"><label class="dash-search-label" for="incSearch">Search records</label><input type="search" aria-label="Search incentive records" id="incSearch" placeholder="Search by patient, agent, office or appointment ID"></div><div class="dash-table-wrap" id="incTable"></div><p class="dash-hint">Admin-only demo view. Includes Call Tracker entries and Appointment Scheduled entries, with each submission listed once. No incentive amounts or payout calculations. Records remain local to this browser.</p>';
+ const get=id=>document.getElementById(id)?.value||'';
+ const source=r=>isScheduledPurpose(r)?'Appointment Scheduled':'Call Tracker';
+ const displayDate=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v.slice(5,7)+'/'+v.slice(8,10)+'/'+v.slice(0,4):v;
+ const refresh=()=>{
+  const office=get('incOffice'),from=get('incFrom'),to=get('incTo'),agent=get('incAgent'),kind=get('incSource'),q=get('incSearch').trim().toLowerCase();
+  const rows=all.filter(r=>{const d=r.calling,dt=dateOf(r),appt=isScheduledPurpose(r),name=[d.first,d.last].filter(Boolean).join(' ');return(!office||d.office===office)&&(!from||dt>=from)&&(!to||dt<=to)&&(!agent||agentOf(r)===agent)&&(!kind||(kind==='appointment'?appt:!appt))&&(!q||[r.id,name,agentOf(r),d.office,d.purpose].join(' ').toLowerCase().includes(q));});
+  window.caplineIncentiveRows=rows;
+  const appointmentCount=rows.filter(isScheduledPurpose).length;
+  
+  document.getElementById('incStats').innerHTML=[['Total Entries',rows.length],['Call Entries',rows.length-appointmentCount],['Appointment Scheduled',appointmentCount]].map(([label,value])=>'<div class="inc-stat"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+  const cols=['Date of Call Made','Office Name','Calling Agent','Patient Name','Purpose of Call','Source','Group','Appointment ID'];
+  const body=rows.map(r=>{const d=r.calling;return '<tr>'+[displayDate(dateOf(r)),d.office,agentOf(r),[d.first,d.last].filter(Boolean).join(' '),d.purpose,source(r),d.group,r.id].map(v=>'<td>'+escape(v||'—')+'</td>').join('')+'</tr>'}).join('');
+  document.getElementById('incTable').innerHTML='<table class="dash-table"><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+(body||'<tr><td colspan="8" class="dash-empty">No matching entries.</td></tr>')+'</tbody></table>';
+ };
+ host.querySelectorAll('input,select').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',refresh));
+ document.getElementById('incReset').onclick=()=>{host.querySelectorAll('input,select').forEach(el=>el.value='');refresh();};
+ document.getElementById('incentiveExport').onclick=()=>{const cols=['Date','Office','Calling Agent','Patient Name','Purpose','Source','Group','Appointment ID'];const data=(window.caplineIncentiveRows||[]).map(r=>{const d=r.calling;return [dateOf(r),d.office,agentOf(r),[d.first,d.last].filter(Boolean).join(' '),d.purpose,source(r),d.group,r.id]});const csv=[cols,...data].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='capline-calls-and-appointments.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);};
+ refresh();
+}
+
+function renderDashboard(){
+ if(activeDashboard==='form')return;
+ if(activeDashboard==='incentives'){renderIncentiveDashboard();return;}
+ const all=dashboardRecords();
+ const rows=activeDashboard==='appointments'?all.filter(r=>r.type==='appointment'):activeDashboard==='others'?all.filter(r=>allOtherPurposeValues.includes(r.calling?.purpose)):all;
+ const appt=activeDashboard==='appointments',other=activeDashboard==='others';
+ const title=appt?'Appointment Forms Dashboard':other?'All Other Requests Dashboard':'Call Tracker Dashboard';
+ const subtitle=appt?'Manage and track all appointment forms':other?'Manage and track all other requests':'Manage and track calling activity';
+ const offices=[...new Set(rows.map(r=>r.calling.office).filter(Boolean))].sort();
+ const groups=[...new Set(rows.map(r=>r.calling.group).filter(Boolean))].sort();
+ const types=other?allOtherPurposeValues:[...new Set(rows.map(r=>r.calling.purpose).filter(Boolean))].sort();
+ const agents=[...new Set(rows.map(r=>r.calling.team||r.calling.agent).filter(Boolean))].sort();
+ const schedulers=[...new Set(rows.map(r=>r.calling.schedulingAgent||r.scheduling?.agent).filter(Boolean))].sort();
+ const selectOptions=(items,allLabel)=>'<option value="">'+allLabel+'</option>'+items.map(v=>'<option value="'+dashEscape(v)+'">'+dashEscape(v)+'</option>').join('');
+ const statusList=['Pending Scheduling','Not started','Scheduled','Rescheduled','Pending','Unable to Schedule','Cancelled','Updated'];
+ const filterLabel=(name,id,html)=>'<label>'+name+html.replace(' id=', ' id=')+'</label>';
+ const common='<label>Office<select id="dashOffice">'+selectOptions(offices,'All Offices')+'</select></label><label>From Date<input type="date" id="dashFrom"></label><label>To Date<input type="date" id="dashTo"></label>';
+ const mid=other?'<label>Request Type<select id="dashType">'+selectOptions(types,'All Types')+'</select></label><label>Scheduled By<select id="dashScheduler">'+selectOptions(schedulers,'All Schedulers')+'</select></label>':'<label>Group<select id="dashGroup">'+selectOptions(groups,'All Groups')+'</select></label>';
+ const tail='<label>Status<select id="dashStatus">'+selectOptions(statusList,'All Statuses')+'</select></label>';
+ const more=other?'':'<button type="button" id="dashMoreButton">☰ More</button>';
+ const header=appt?['Appointment ID','Date of Appt Made','Name of the TM','Group','Patient Name','Patient ESID','Appointment Date','Appointment Time','Status','Remarks']:other?['Date of Appt Made','Office Name','Request Type','Calling Agent','Status','Scheduled By','Remark']:['Date of Call Made','Office Name','Patient Name','Contact Number','Patient Type','Call Purpose','Call Type','Group','Addressed By'];
+ const el=document.getElementById('dashboardView');
+ el.innerHTML='<div class="dash-hero"><div><h2>📋 &nbsp;'+title+'</h2><p>'+subtitle+'</p></div><div class="dash-hero-actions"><button type="button" class="dash-new-form" id="dashNewForm" title="Test another purpose of call">+ New Form</button><button class="dash-round" id="dashFocusSearch" title="Search dashboard records" aria-label="Search dashboard records">⌕</button><button class="dash-round export" id="dashExport" title="Download CSV" aria-label="Download filtered dashboard records as CSV">⬇</button><button class="dash-round form" id="dashGoForm" title="Open form">▤</button></div></div>'+
+ '<div class="dash-filter-panel"><div class="dash-filter-grid '+(other?'other-grid':'')+'">'+common+mid+tail+more+'<button type="button" class="dash-reset" id="dashReset">↻ Reset</button></div>'+
+ (other?'':'<button type="button" class="dash-more-toggle" id="dashMoreToggle">Additional Filters <span>⌄</span></button><div class="dash-more-grid" id="dashMoreGrid" hidden><label>Calling Agent<select id="dashAgent">'+selectOptions(agents,'All Agents')+'</select></label><label>Appointment Type<input id="dashApptType" placeholder="Appointment type"></label><label>Patient Name<input id="dashPatient" placeholder="Patient name"></label></div>')+'</div>'+
+ '<div class="dash-search-row"><label class="dash-search-label" for="dashSearch">Search records</label><input type="search" aria-label="Search dashboard records" id="dashSearch" placeholder="'+(appt?'Search by Patient Name, Appointment ID or Patient ESID':'Search records by patient, office, ID, agent or purpose')+'"></div><div class="dash-table-wrap" id="dashTable"></div><p class="dash-hint">TEST MODE — Records are saved only in this browser and are not shared with other agents or devices.</p>';
+ const get=id=>document.getElementById(id)?.value||'';
+ const dateText=r=>(r.calling.requested||r.calling.requestMade||(r.created||'').slice(0,10)||'');
+ const fmtDate=v=>{if(!v)return '—';const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[2]+'/'+m[3]+'/'+m[1]:v};
+ const statusHtml=r=>'<span class="dash-status '+(/^(Scheduled|Rescheduled|Updated)$/i.test(r.status)?'done':'')+'">'+dashEscape(r.status||'Not started')+'</span>';
+ const refresh=()=>{
+  const q=get('dashSearch').toLowerCase().trim(),office=get('dashOffice'),from=get('dashFrom'),to=get('dashTo'),status=get('dashStatus'),group=get('dashGroup'),type=get('dashType'),scheduler=get('dashScheduler'),agent=get('dashAgent'),apptType=get('dashApptType').toLowerCase(),patient=get('dashPatient').toLowerCase();
+  const filtered=rows.filter(r=>{const d=r.calling,dt=dateText(r),name=[d.first,d.last].filter(Boolean).join(' '),who=d.team||d.agent||'',sched=d.schedulingAgent||r.scheduling?.agent||'';
+   return(!office||d.office===office)&&(!from||dt>=from)&&(!to||dt<=to)&&(!status||r.status===status)&&(!group||d.group===group)&&(!type||d.purpose===type)&&(!scheduler||sched===scheduler)&&(!agent||who===agent)&&(!apptType||String(d.apptType||'').toLowerCase().includes(apptType))&&(!patient||name.toLowerCase().includes(patient))&&(!q||(appt?[r.id,name,r.scheduling?.patientESID]:[r.id,name,d.office,d.group,d.purpose,who,sched,r.status,r.scheduling?.remarks]).join(' ').toLowerCase().includes(q))});
+  window.caplineDashFiltered=filtered;
+  const cell=(v)=>'<td>'+dashEscape(v||'—')+'</td>';
+  const rowHtml=r=>{const d=r.calling,name=[d.first,d.last].filter(Boolean).join(' '),who=d.team||d.agent||'',sched=d.schedulingAgent||r.scheduling?.agent||'',remark=r.scheduling?.remarks||d.remarks||'';
+   if(appt)return '<tr class="dash-open-row" data-record-id="'+dashEscape(r.id)+'" title="Open submitted appointment">'+cell(r.id)+cell(fmtDate(dateText(r)))+cell(who)+cell(d.group)+cell(name)+cell(r.scheduling?.patientESID)+cell(fmtDate(d.apptDate))+cell(d.apptTime)+'<td>'+statusHtml(r)+'</td>'+cell(remark)+'</tr>';
+   if(other)return '<tr class="dash-open-row" data-record-id="'+dashEscape(r.id)+'" title="Open submitted request">'+cell(fmtDate(dateText(r)))+cell(d.office)+cell(d.purpose)+cell(who)+'<td>'+statusHtml(r)+'</td>'+cell(sched)+cell(remark)+'</tr>';
+   return '<tr>'+cell(fmtDate(dateText(r)))+cell(d.office)+cell(name)+cell(d.phone)+cell(d.patientType)+cell(d.purpose)+cell(d.callType)+cell(d.group)+cell(who)+'</tr>';
+  };
+  document.getElementById('dashTable').innerHTML='<table class="dash-table"><thead><tr>'+header.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(filtered.length?filtered.map(rowHtml).join(''):'<tr><td colspan="'+header.length+'" class="dash-empty">No matching records. Submit a demo form to see it here.</td></tr>')+'</tbody></table>';
+  document.querySelectorAll('#dashTable tr[data-record-id]').forEach(tr=>tr.addEventListener('click',()=>openSubmittedRecord(tr.dataset.recordId)));
+ };
+ el.querySelectorAll('input,select').forEach(n=>n.addEventListener(n.tagName==='INPUT'?'input':'change',refresh));
+ document.getElementById('dashReset').onclick=()=>{el.querySelectorAll('.dash-filter-panel input,.dash-filter-panel select,.dash-search-row input').forEach(n=>n.value='');refresh()};
+ document.getElementById('dashFocusSearch').onclick=()=>document.getElementById('dashSearch').focus();
+ document.getElementById('dashGoForm').onclick=()=>{if(callingSubmitted||complete)startNewPurposeTest();else showTrackerForm();};
+ document.getElementById('dashNewForm').onclick=startNewPurposeTest;
+ // Dashboard header shortcuts are reserved for Admin in this demo.
+ // Search and CSV download are available to all roles on dashboards they can access.
+ // New Form and Open Form remain Admin-only shortcuts.
+ document.querySelectorAll('#dashboardView .dash-hero-actions').forEach(actions=>{
+  actions.style.display='flex';
+  actions.querySelectorAll('#dashNewForm,#dashGoForm').forEach(btn=>{btn.style.display=demoRole==='admin'?'':'none';});
+ });
+ if(!other){const toggle=()=>{const grid=document.getElementById('dashMoreGrid');grid.hidden=!grid.hidden};document.getElementById('dashMoreButton').onclick=toggle;document.getElementById('dashMoreToggle').onclick=toggle;}
+ document.getElementById('dashExport').onclick=()=>{const headers=appt?['Appointment ID','Date of Appt Made','Name of TM','Group','Patient Name','Patient ESID','Appointment Date','Appointment Time','Status','Remarks']:other?['Date of Appt Made','Office','Request Type','Calling Agent','Status','Scheduled By','Remarks']:['Call ID','Date','Office','Group','Patient','Purpose','Agent','Status'];const values=(window.caplineDashFiltered||[]).map(r=>{const d=r.calling,who=d.team||d.agent||'',name=[d.first,d.last].filter(Boolean).join(' '),sched=d.schedulingAgent||r.scheduling?.agent||'';return appt?[r.id,dateText(r),who,d.group,name,r.scheduling?.patientESID||'',d.apptDate,d.apptTime,r.status,r.scheduling?.remarks||'']:other?[dateText(r),d.office,d.purpose,who,r.status,sched,r.scheduling?.remarks||'']:[r.id,dateText(r),d.office,d.group,name,d.purpose,who,r.status]});const csv=[headers,...values].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='capline-'+activeDashboard+'-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+ refresh();
+}
+
+document.getElementById('submitConfirmYes').onclick=()=>{document.getElementById('submitConfirmOverlay').classList.remove('open');if(!callingSubmitted){const isEdit=!!editingCallingRecordId;const existing=isEdit?dashboardRecords().find(r=>r.id===editingCallingRecordId):null;if(existing&&callingRecordLocked(existing)){alert('This record is now '+existing.status+' and can no longer be edited by Calling Agents.');showDashboard(recordCategory(data.purpose)==='appointment'?'appointments':'others');return;}callingSubmitted=true;openedSchedulingRecordId=null;persistDemoRecord("calling");editingCallingRecordId=null;current=0;showTrackerForm();window.scrollTo({top:0,behavior:"instant"});}else{complete=true;persistDemoRecord("scheduling");openedSchedulingRecordId=null;showDashboard(recordCategory(data.purpose)==='appointment'?"appointments":recordCategory(data.purpose)==='other'?"others":"calls");showDashboardNotice("Scheduling Completed — dashboard status updated.");}};
+document.getElementById('submitConfirmOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('submitConfirmOverlay').classList.remove('open');});
+document.getElementById('back').onclick=()=>{if(callingSubmitted)return;go(current-1)};document.getElementById('next').onclick=()=>{if(callingSubmitted){submitScheduling();return;}save();if(!validate())return;if(sections()[current]==='Review & Submit'){if(csatRequired()&&!data.csatSent){alert('Please confirm CSAT has been sent to the patient before submitting the appointment.');document.getElementById('csatSent')?.focus();return;}showSubmitConfirmation()}else if(sections()[current]==='Final Scheduling'){showSubmitConfirmation()}else go(current+1)};render();
+
+updateIncentiveAccess();
+</script></body></html>
